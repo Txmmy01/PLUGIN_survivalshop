@@ -249,7 +249,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             ConfigurationSection category = categories.getConfigurationSection(id);
             if (category == null || !category.getBoolean("enabled", true)) continue;
             ItemStack icon = makeItem(category.getString("material"), category.getString("name", id),
-                    category.getStringList("lore"), 1);
+                    category.getStringList("lore"), 1, category.getInt("custom-model-data", 0));
             inventory.setItem(category.getInt("slot"), icon);
             holder.getActions().put(category.getInt("slot"), id);
         }
@@ -277,7 +277,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             lore.add("&7Preis: &a" + money(item.getDouble("price")) + currency());
             lore.add("&eKlicke zum Kaufen");
             int slot = item.getInt("slot");
-            inventory.setItem(slot, makeItem(item.getString("material"), item.getString("name", itemId), lore, item.getInt("amount", 1)));
+            inventory.setItem(slot, makeItem(item.getString("material"), item.getString("name", itemId), lore, item.getInt("amount", 1), item.getInt("custom-model-data", 0)));
             holder.getActions().put(slot, itemId);
         }
         player.openInventory(inventory);
@@ -300,7 +300,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             lore.add("&7Im Inventar: &f" + count);
             lore.add("&7Stückpreis: &a" + money(item.getDouble("price")) + currency());
             lore.add("&eKlicke zum Auswählen");
-            inventory.setItem(slot, makeItem(material.name(), item.getString("name", id), lore, Math.max(1, Math.min(64, count))));
+            inventory.setItem(slot, makeItem(material.name(), item.getString("name", id), lore, Math.max(1, Math.min(64, count)), item.getInt("custom-model-data", 0)));
             holder.getActions().put(slot, id);
             slot++;
             if (slot >= inventory.getSize()) break;
@@ -322,7 +322,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         fill(inventory);
         double total = item.getDouble("price") * amount;
         inventory.setItem(13, makeItem(material.name(), item.getString("name", id),
-                List.of("&7Menge: &f" + amount, "&7Auszahlung: &a" + money(total) + currency()), Math.max(1, Math.min(64, amount))));
+                List.of("&7Menge: &f" + amount, "&7Auszahlung: &a" + money(total) + currency()), Math.max(1, Math.min(64, amount)), item.getInt("custom-model-data", 0)));
         int confirmSlot = cfg().getInt("gui.confirmation.confirm-slot", 11);
         int cancelSlot = cfg().getInt("gui.confirmation.cancel-slot", 15);
         inventory.setItem(confirmSlot, makeItem(cfg().getString("gui.confirmation.confirm-material", "LIME_CONCRETE"),
@@ -344,12 +344,17 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
     }
 
     private ItemStack makeItem(String materialName, String name, List<String> lore, int amount) {
+        return makeItem(materialName, name, lore, amount, 0);
+    }
+
+    private ItemStack makeItem(String materialName, String name, List<String> lore, int amount, int customModelData) {
         Material material = Material.matchMaterial(materialName == null ? "" : materialName);
         if (material == null || material.isAir()) material = Material.BARRIER;
         ItemStack item = new ItemStack(material, Math.max(1, Math.min(material.getMaxStackSize(), amount)));
         ItemMeta meta = item.getItemMeta();
         meta.displayName(color(name == null ? material.name() : name));
         if (lore != null && !lore.isEmpty()) meta.lore(lore.stream().map(this::color).toList());
+        if (customModelData > 0) meta.setCustomModelData(customModelData);
         item.setItemMeta(meta);
         return item;
     }
