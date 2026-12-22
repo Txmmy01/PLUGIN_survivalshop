@@ -139,7 +139,9 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             if (item == null || !item.getBoolean("enabled", true)) continue;
             requireMaterial(item.getString("material"), "Sell-Item " + id);
             validPrice(item.getDouble("price", -1), "Sell-Item " + id);
-            int itemSlot = item.getInt("slot", enabledSellItems);
+            int nextFreeSellSlot = 0;
+            while (nextFreeSellSlot < sellRows * 9 && sellSlots.contains(nextFreeSellSlot)) nextFreeSellSlot++;
+            int itemSlot = item.getInt("slot", nextFreeSellSlot);
             if (itemSlot < 0 || itemSlot >= sellRows * 9 || !sellSlots.add(itemSlot)) {
                 throw new IllegalArgumentException("Ungültiger oder doppelter Sell-Item-Slot: " + id);
             }
