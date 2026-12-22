@@ -345,7 +345,8 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         holder.setInventory(inventory);
         fill(inventory);
         double total = item.getDouble("price") * amount;
-        inventory.setItem(13, makeItem(material.name(), item.getString("name", id),
+        int previewSlot = inventory.getSize() / 2;
+        inventory.setItem(previewSlot, makeItem(material.name(), item.getString("name", id),
                 List.of("&7Menge: &f" + amount, "&7Auszahlung: &a" + money(total) + currency()), Math.max(1, Math.min(64, amount)), item.getInt("custom-model-data", 0)));
         int confirmSlot = cfg().getInt("gui.confirmation.confirm-slot", 11);
         int cancelSlot = cfg().getInt("gui.confirmation.cancel-slot", 15);
