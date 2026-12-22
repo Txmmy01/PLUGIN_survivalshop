@@ -22,7 +22,7 @@ commands:
   shopsell:
     description: ShopSell administration.
     usage: /shopsell reload
-    permission: shopsell.admin
+    permission: shopsell.reload
 permissions:
   shopsell.shop:
     description: Allows opening the shop.
