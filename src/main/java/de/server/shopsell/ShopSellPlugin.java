@@ -14,11 +14,14 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.ItemDespawnEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
@@ -537,6 +540,18 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onShopTokenDrop(PlayerDropItemEvent event) {
         if (isShopToken(event.getItemDrop().getItemStack())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onShopTokenEntityDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Item item && isShopToken(item.getItemStack())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onShopTokenDespawn(ItemDespawnEvent event) {
+        if (isShopToken(event.getEntity().getItemStack())) event.setCancelled(true);
     }
 
     @EventHandler
