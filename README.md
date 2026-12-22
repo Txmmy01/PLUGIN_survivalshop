@@ -20,3 +20,9 @@ The plugin JAR is created at `target/ShopSell-1.0.0.jar`. GitHub Actions runs th
 - `/shopsell reload` — reload all YAML files
 
 See the generated configuration files in `src/main/resources`.
+
+## Installation
+1. Install Paper 26.4.1 with Java 25.
+2. Install Vault and an economy provider.
+3. Copy `ShopSell-1.0.0.jar` into the server's `plugins` directory.
+4. Start the server once, edit `plugins/ShopSell/*.yml`, then run `/shopsell reload`.
