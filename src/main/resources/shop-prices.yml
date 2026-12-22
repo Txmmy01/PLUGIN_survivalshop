@@ -3,53 +3,140 @@ categories:
     enabled: true
     name: "&6Essen"
     material: COOKED_BEEF
-    slot: 12
+    slot: 11
     lore:
-      - "&7Alle Lebensmittel"
+      - "&7Lebensmittel kaufen"
       - "&eKlicke zum Öffnen"
     items:
       steak:
         enabled: true
         material: COOKED_BEEF
         name: "&6Steak"
-        slot: 11
-        price: 10.0
+        slot: 10
+        price: 8.0
         amount: 1
-        lore:
-          - "&7Frisches Steak"
-          - "&7Preis: &a10$"
       golden_carrot:
         enabled: true
         material: GOLDEN_CARROT
         name: "&6Goldene Karotte"
-        slot: 12
-        price: 25.0
+        slot: 11
+        price: 15.0
         amount: 1
-        lore:
-          - "&7Preis: &a25$"
+      bread:
+        enabled: true
+        material: BREAD
+        name: "&eBrot"
+        slot: 12
+        price: 4.0
+        amount: 1
+      baked_potato:
+        enabled: true
+        material: BAKED_POTATO
+        name: "&6Ofenkartoffel"
+        slot: 13
+        price: 5.0
+        amount: 1
+
   redstone:
     enabled: true
     name: "&cRedstone"
     material: REDSTONE
-    slot: 14
+    slot: 13
+    lore:
+      - "&7Redstone und Technik"
+      - "&eKlicke zum Öffnen"
     items:
       redstone:
         enabled: true
         material: REDSTONE
         name: "&cRedstone"
-        slot: 11
+        slot: 10
         price: 5.0
         amount: 1
-  rohstoffe:
+      repeater:
+        enabled: true
+        material: REPEATER
+        name: "&cRedstone-Verstärker"
+        slot: 11
+        price: 18.0
+        amount: 1
+      comparator:
+        enabled: true
+        material: COMPARATOR
+        name: "&cRedstone-Komparator"
+        slot: 12
+        price: 22.0
+        amount: 1
+      piston:
+        enabled: true
+        material: PISTON
+        name: "&6Kolben"
+        slot: 13
+        price: 35.0
+        amount: 1
+
+  materialien:
     enabled: true
-    name: "&6Rohstoffe"
-    material: BRICK
-    slot: 16
+    name: "&aMaterialien"
+    material: IRON_INGOT
+    slot: 15
+    lore:
+      - "&7Rohstoffe und Baumaterial"
+      - "&eKlicke zum Öffnen"
     items:
+      coal:
+        enabled: true
+        material: COAL
+        name: "&8Kohle"
+        slot: 10
+        price: 6.0
+        amount: 1
+      iron:
+        enabled: true
+        material: IRON_INGOT
+        name: "&fEisenbarren"
+        slot: 11
+        price: 12.0
+        amount: 1
+      gold:
+        enabled: true
+        material: GOLD_INGOT
+        name: "&6Goldbarren"
+        slot: 12
+        price: 20.0
+        amount: 1
+      diamond:
+        enabled: true
+        material: DIAMOND
+        name: "&bDiamant"
+        slot: 13
+        price: 150.0
+        amount: 1
+      oak_planks:
+        enabled: true
+        material: OAK_PLANKS
+        name: "&6Eichenholzbretter"
+        slot: 14
+        price: 3.0
+        amount: 1
+      stone:
+        enabled: true
+        material: STONE
+        name: "&7Stein"
+        slot: 15
+        price: 2.0
+        amount: 1
+      glass:
+        enabled: true
+        material: GLASS
+        name: "&fGlas"
+        slot: 16
+        price: 6.0
+        amount: 1
       bricks:
         enabled: true
-        material: BRICK
-        name: "&6Ziegel"
-        slot: 11
+        material: BRICKS
+        name: "&eZiegelblock"
+        slot: 17
         price: 8.0
         amount: 1
