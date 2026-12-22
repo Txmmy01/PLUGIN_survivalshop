@@ -97,21 +97,27 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         if (categories == null || categories.getKeys(false).isEmpty()) {
             throw new IllegalArgumentException("shop-prices.yml benötigt mindestens eine Kategorie.");
         }
+        java.util.Set<Integer> categorySlots = new java.util.HashSet<>();
         for (String category : categories.getKeys(false)) {
             ConfigurationSection section = categories.getConfigurationSection(category);
             if (section == null || !section.getBoolean("enabled", true)) continue;
             requireMaterial(section.getString("material"), "Kategorie " + category);
             int slot = section.getInt("slot", -1);
-            if (slot < 0 || slot >= mainRows * 9) throw new IllegalArgumentException("Ungültiger Kategorie-Slot: " + category);
+            if (slot < 0 || slot >= mainRows * 9 || !categorySlots.add(slot)) {
+                throw new IllegalArgumentException("Ungültiger oder doppelter Kategorie-Slot: " + category);
+            }
             ConfigurationSection items = section.getConfigurationSection("items");
             if (items == null) continue;
+            java.util.Set<Integer> itemSlots = new java.util.HashSet<>();
             for (String id : items.getKeys(false)) {
                 ConfigurationSection item = items.getConfigurationSection(id);
                 if (item == null || !item.getBoolean("enabled", true)) continue;
                 requireMaterial(item.getString("material"), "Shop-Item " + category + "." + id);
                 validPrice(item.getDouble("price", -1), "Shop-Item " + category + "." + id);
                 int itemSlot = item.getInt("slot", -1);
-                if (itemSlot < 0 || itemSlot >= categoryRows * 9) throw new IllegalArgumentException("Ungültiger Item-Slot: " + category + "." + id);
+                if (itemSlot < 0 || itemSlot >= categoryRows * 9 || !itemSlots.add(itemSlot)) {
+                    throw new IllegalArgumentException("Ungültiger oder doppelter Item-Slot: " + category + "." + id);
+                }
                 int configuredAmount = item.getInt("amount", 1);
                 Material configuredMaterial = Material.matchMaterial(item.getString("material", ""));
                 if (configuredAmount < 1 || configuredAmount > configuredMaterial.getMaxStackSize()) {
@@ -123,11 +129,31 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         if (sellItems == null || sellItems.getKeys(false).isEmpty()) {
             throw new IllegalArgumentException("sell-prices.yml benötigt mindestens ein Item.");
         }
+        int sellRows = config.getInt("gui.sell.rows", 6);
+        int enabledSellItems = 0;
         for (String id : sellItems.getKeys(false)) {
             ConfigurationSection item = sellItems.getConfigurationSection(id);
             if (item == null || !item.getBoolean("enabled", true)) continue;
             requireMaterial(item.getString("material"), "Sell-Item " + id);
             validPrice(item.getDouble("price", -1), "Sell-Item " + id);
+            enabledSellItems++;
+        }
+        if (enabledSellItems == 0 || enabledSellItems > sellRows * 9) {
+            throw new IllegalArgumentException("Die Anzahl aktiver Sell-Items muss zwischen 1 und der GUI-Kapazität liegen.");
+        }
+        int confirmRows = config.getInt("gui.confirmation.rows", 3);
+        if (!validRows(confirmRows)) throw new IllegalArgumentException("Bestätigungs-GUI benötigt 1 bis 6 Reihen.");
+        int confirmSlot = config.getInt("gui.confirmation.confirm-slot", 11);
+        int cancelSlot = config.getInt("gui.confirmation.cancel-slot", 15);
+        if (confirmSlot < 0 || cancelSlot < 0 || confirmSlot >= confirmRows * 9 || cancelSlot >= confirmRows * 9 || confirmSlot == cancelSlot || confirmSlot == confirmRows * 9 / 2 || cancelSlot == confirmRows * 9 / 2) {
+            throw new IllegalArgumentException("Bestätigungs-Slots sind ungültig oder überschneiden sich mit dem Vorschau-Slot.");
+        }
+        requireMaterial(config.getString("gui.confirmation.confirm-material", "LIME_CONCRETE"), "Bestätigungs-Button");
+        requireMaterial(config.getString("gui.confirmation.cancel-material", "RED_CONCRETE"), "Abbrechen-Button");
+        int maxBuy = config.getInt("settings.max-buy-amount", 64);
+        int maxSell = config.getInt("settings.max-sell-amount", 2304);
+        if (maxBuy < 1 || maxBuy > 2304 || maxSell < 1 || maxSell > 2304) {
+            throw new IllegalArgumentException("Maximale Kauf-/Verkaufsmenge muss zwischen 1 und 2304 liegen.");
         }
         requireMaterial(config.getString("chest.material", "CHEST"), "Shop-Kiste");
         requireMaterial(config.getString("settings.filler-material", "GRAY_STAINED_GLASS_PANE"), "GUI-Füllmaterial");
@@ -285,7 +311,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         int max = Math.max(1, cfg().getInt("settings.max-sell-amount", 2304));
         amount = Math.min(amount, max);
         MenuHolder holder = new MenuHolder(MenuType.CONFIRM, id);
-        Inventory inventory = Bukkit.createInventory(holder, 27, color(cfg().getString("gui.confirmation.title", "&8Verkauf bestätigen")));
+        Inventory inventory = Bukkit.createInventory(holder, cfg().getInt("gui.confirmation.rows", 3) * 9, color(cfg().getString("gui.confirmation.title", "&8Verkauf bestätigen")));
         holder.setInventory(inventory);
         fill(inventory);
         double total = item.getDouble("price") * amount;
@@ -324,11 +350,16 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        if (isShopToken(event.getCurrentItem()) && event.getAction().name().contains("MOVE")) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        boolean tokenInHotbar = event.getHotbarButton() >= 0
+                && isShopToken(player.getInventory().getItem(event.getHotbarButton()));
+        boolean tokenInView = event.getAction() == org.bukkit.event.inventory.InventoryAction.COLLECT_TO_CURSOR
+                && (java.util.Arrays.stream(event.getView().getTopInventory().getContents()).anyMatch(this::isShopToken)
+                || java.util.Arrays.stream(player.getInventory().getStorageContents()).anyMatch(this::isShopToken));
+        if (isShopToken(event.getCurrentItem()) || isShopToken(event.getCursor()) || tokenInHotbar || tokenInView) {
             event.setCancelled(true);
             return;
         }
-        if (!(event.getWhoClicked() instanceof Player player)) return;
         if (!(event.getView().getTopInventory().getHolder(false) instanceof MenuHolder holder)) return;
         event.setCancelled(true);
         int slot = event.getRawSlot();
@@ -460,7 +491,11 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onShopTokenDrag(InventoryDragEvent event) {
-        if (isShopToken(event.getOldCursor())) event.setCancelled(true);
+        if (event.getView().getTopInventory().getHolder(false) instanceof MenuHolder
+                || isShopToken(event.getOldCursor())
+                || event.getNewItems().values().stream().anyMatch(this::isShopToken)) {
+            event.setCancelled(true);
+        }
     }
 
     private Component color(String input) {
