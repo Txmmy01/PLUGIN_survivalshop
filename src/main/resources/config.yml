@@ -1,0 +1,43 @@
+settings:
+  prefix: "&8[&6ShopSell&8] "
+  currency-symbol: "$"
+  language: "de"
+  max-buy-amount: 64
+  shift-buy-stack: true
+  fill-empty-slots: true
+  filler-material: GRAY_STAINED_GLASS_PANE
+  filler-name: " "
+  sounds:
+    enabled: true
+    purchase: ENTITY_EXPERIENCE_ORB_PICKUP
+    error: ENTITY_VILLAGER_NO
+    sell: ENTITY_PLAYER_LEVELUP
+  logging:
+    transactions: true
+
+chest:
+  enabled: true
+  material: CHEST
+  name: "&6&lShop"
+  lore:
+    - "&7Rechtsklick zum Öffnen"
+    - "&eKaufe deine Items!"
+  custom-model-data: 0
+
+gui:
+  main:
+    rows: 3
+    title: "&8Shop"
+  category:
+    rows: 6
+    title: "&8%category%"
+  sell:
+    rows: 6
+    title: "&8Verkaufen"
+  confirmation:
+    rows: 3
+    title: "&8Verkauf bestätigen"
+    confirm-slot: 11
+    cancel-slot: 15
+    confirm-material: LIME_CONCRETE
+    cancel-material: RED_CONCRETE
