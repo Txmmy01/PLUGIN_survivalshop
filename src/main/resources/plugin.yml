@@ -1,0 +1,43 @@
+name: ShopSell
+version: 1.0.0
+main: de.server.shopsell.ShopSellPlugin
+api-version: '26.4.1'
+authors: [Txmmy01]
+description: Configurable shop and sell system using Vault economy.
+depend: []
+softdepend: [Vault]
+commands:
+  shop:
+    description: Opens the shop menu.
+    usage: /shop
+    permission: shopsell.shop
+  sell:
+    description: Opens the sell menu.
+    usage: /sell
+    permission: shopsell.sell
+  chest-give:
+    description: Gives a protected shop token.
+    usage: /chest-give
+    permission: shopsell.chestgive
+  shopsell:
+    description: ShopSell administration.
+    usage: /shopsell reload
+    permission: shopsell.admin
+permissions:
+  shopsell.shop:
+    description: Allows opening the shop.
+    default: true
+  shopsell.sell:
+    description: Allows opening the sell menu.
+    default: true
+  shopsell.chestgive:
+    description: Allows receiving a shop token.
+    default: op
+  shopsell.admin:
+    description: Allows all ShopSell administration commands.
+    default: op
+    children:
+      shopsell.reload: true
+  shopsell.reload:
+    description: Allows reloading ShopSell configuration.
+    default: op
