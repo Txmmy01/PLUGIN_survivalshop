@@ -456,18 +456,9 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
 
     private Component color(String input) {
         if (input == null) return Component.empty();
-        String converted = input.replaceAll("(?i)&#([0-9a-f]{6})", "§x§$1");
-        StringBuilder expanded = new StringBuilder();
-        for (int i = 0; i < converted.length(); i++) {
-            char c = converted.charAt(i);
-            if (c == '§' && i + 1 < converted.length() && converted.charAt(i + 1) == 'x' && i + 2 < converted.length()) {
-                expanded.append("§x");
-                String hex = converted.substring(i + 2, Math.min(i + 8, converted.length()));
-                for (int j = 0; j < hex.length(); j++) expanded.append('§').append(hex.charAt(j));
-                i += 7;
-            } else expanded.append(c == '&' && i + 1 < converted.length() ? '§' : c);
-        }
-        return LEGACY.deserialize(expanded.toString());
+        String converted = input.replaceAll("(?i)&#([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])([0-9a-f])",
+                "§x§$1§$2§$3§$4§$5§$6").replace('&', '§');
+        return LEGACY.deserialize(converted);
     }
 
     private String strip(String input) {
