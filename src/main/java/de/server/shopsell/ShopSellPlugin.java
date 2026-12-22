@@ -404,15 +404,28 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         }
         amount = Math.max(1, amount);
         double price = item.getDouble("price") * ((double) amount / baseAmount);
+        if (!Double.isFinite(price) || price < 0) { send(player, "transaction-failed"); return; }
         ItemStack purchased = makeItem(material.name(), item.getString("name", itemId), item.getStringList("lore"), amount);
         Inventory simulation = Bukkit.createInventory(null, 36);
         ItemStack[] contents = player.getInventory().getStorageContents();
         for (int i = 0; i < contents.length; i++) simulation.setItem(i, contents[i] == null ? null : contents[i].clone());
         if (!simulation.addItem(purchased.clone()).isEmpty()) { send(player, "inventory-full"); return; }
-        var withdrawal = economy.withdrawPlayer(player, price);
-        if (!withdrawal.transactionSuccess()) { send(player, "not-enough-money"); play(player, "error"); return; }
+        net.milkbowl.vault.economy.EconomyResponse withdrawal;
+        try {
+            withdrawal = economy.withdrawPlayer(player, price);
+        } catch (RuntimeException exception) {
+            getLogger().log(Level.SEVERE, "Vault-Auszahlung beim Kauf fehlgeschlagen.", exception);
+            send(player, "transaction-failed");
+            return;
+        }
+        if (withdrawal == null || !withdrawal.transactionSuccess()) { send(player, "not-enough-money"); play(player, "error"); return; }
         if (!player.getInventory().addItem(purchased).isEmpty()) {
-            economy.depositPlayer(player, price);
+            try {
+                var refund = economy.depositPlayer(player, price);
+                if (refund == null || !refund.transactionSuccess()) getLogger().severe("Rückerstattung nach fehlgeschlagener Item-Ausgabe fehlgeschlagen: " + player.getUniqueId());
+            } catch (RuntimeException exception) {
+                getLogger().log(Level.SEVERE, "Rückerstattung nach fehlgeschlagenem Kauf fehlgeschlagen: " + player.getUniqueId(), exception);
+            }
             send(player, "transaction-failed");
             return;
         }
@@ -452,8 +465,16 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             send(player, "transaction-failed");
             return;
         }
-        var deposit = economy.depositPlayer(player, total);
-        if (!deposit.transactionSuccess()) {
+        net.milkbowl.vault.economy.EconomyResponse deposit;
+        try {
+            deposit = economy.depositPlayer(player, total);
+        } catch (RuntimeException exception) {
+            player.getInventory().setStorageContents(snapshot);
+            getLogger().log(Level.SEVERE, "Vault-Auszahlung beim Verkauf fehlgeschlagen; Inventar wurde wiederhergestellt.", exception);
+            send(player, "transaction-failed");
+            return;
+        }
+        if (deposit == null || !deposit.transactionSuccess()) {
             player.getInventory().setStorageContents(snapshot);
             send(player, "transaction-failed");
             return;
