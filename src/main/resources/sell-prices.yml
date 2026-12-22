@@ -3,16 +3,59 @@ items:
     enabled: true
     material: COOKED_BEEF
     name: "&6Steak"
-    price: 5.0
-    lore:
-      - "&7Verkaufspreis: &a5$"
+    price: 4.0
+  golden_carrot:
+    enabled: true
+    material: GOLDEN_CARROT
+    name: "&6Goldene Karotte"
+    price: 7.5
+  bread:
+    enabled: true
+    material: BREAD
+    name: "&eBrot"
+    price: 2.0
+  coal:
+    enabled: true
+    material: COAL
+    name: "&8Kohle"
+    price: 3.0
+  iron:
+    enabled: true
+    material: IRON_INGOT
+    name: "&fEisenbarren"
+    price: 6.0
+  gold:
+    enabled: true
+    material: GOLD_INGOT
+    name: "&6Goldbarren"
+    price: 10.0
+  diamond:
+    enabled: true
+    material: DIAMOND
+    name: "&bDiamant"
+    price: 75.0
   redstone:
     enabled: true
     material: REDSTONE
     name: "&cRedstone"
-    price: 2.5
+    price: 2.0
+  oak_planks:
+    enabled: true
+    material: OAK_PLANKS
+    name: "&6Eichenholzbretter"
+    price: 1.0
+  stone:
+    enabled: true
+    material: STONE
+    name: "&7Stein"
+    price: 0.75
+  glass:
+    enabled: true
+    material: GLASS
+    name: "&fGlas"
+    price: 2.0
   bricks:
     enabled: true
-    material: BRICK
-    name: "&6Ziegel"
-    price: 4.0
+    material: BRICKS
+    name: "&eZiegelblock"
+    price: 3.0
