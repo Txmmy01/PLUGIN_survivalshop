@@ -1,9 +1,30 @@
 items:
+  # Nahrung
   steak:
     enabled: true
     material: COOKED_BEEF
     name: "&6Steak"
     price: 4.0
+  cooked_porkchop:
+    enabled: true
+    material: COOKED_PORKCHOP
+    name: "&6Gebratenes Schweinefleisch"
+    price: 4.0
+  cooked_chicken:
+    enabled: true
+    material: COOKED_CHICKEN
+    name: "&eGebratenes Hähnchen"
+    price: 3.0
+  cooked_mutton:
+    enabled: true
+    material: COOKED_MUTTON
+    name: "&6Gebratenes Hammelfleisch"
+    price: 3.0
+  cooked_rabbit:
+    enabled: true
+    material: COOKED_RABBIT
+    name: "&6Gebratenes Kaninchen"
+    price: 3.5
   golden_carrot:
     enabled: true
     material: GOLDEN_CARROT
@@ -14,41 +35,399 @@ items:
     material: BREAD
     name: "&eBrot"
     price: 2.0
+  baked_potato:
+    enabled: true
+    material: BAKED_POTATO
+    name: "&eOfenkartoffel"
+    price: 1.5
+  carrot:
+    enabled: true
+    material: CARROT
+    name: "&6Karotte"
+    price: 0.8
+  potato:
+    enabled: true
+    material: POTATO
+    name: "&eKartoffel"
+    price: 0.6
+  beetroot:
+    enabled: true
+    material: BEETROOT
+    name: "&cRote Bete"
+    price: 0.8
+  apple:
+    enabled: true
+    material: APPLE
+    name: "&cApfel"
+    price: 1.0
+  melon_slice:
+    enabled: true
+    material: MELON_SLICE
+    name: "&aMelonenscheibe"
+    price: 0.5
+  pumpkin_pie:
+    enabled: true
+    material: PUMPKIN_PIE
+    name: "&6Kürbiskuchen"
+    price: 3.0
+  cookie:
+    enabled: true
+    material: COOKIE
+    name: "&6Keks"
+    price: 0.5
+  sweet_berries:
+    enabled: true
+    material: SWEET_BERRIES
+    name: "&cSüßbeeren"
+    price: 0.5
+  glow_berries:
+    enabled: true
+    material: GLOW_BERRIES
+    name: "&eLeuchtbeeren"
+    price: 1.0
+
+  # Landwirtschaft und Pflanzen
+  wheat:
+    enabled: true
+    material: WHEAT
+    name: "&eWeizen"
+    price: 1.0
+  wheat_seeds:
+    enabled: true
+    material: WHEAT_SEEDS
+    name: "&aWeizensamen"
+    price: 0.2
+  pumpkin:
+    enabled: true
+    material: PUMPKIN
+    name: "&6Kürbis"
+    price: 2.0
+  melon:
+    enabled: true
+    material: MELON
+    name: "&aMelone"
+    price: 4.0
+  sugar_cane:
+    enabled: true
+    material: SUGAR_CANE
+    name: "&aZuckerrohr"
+    price: 1.0
+  bamboo:
+    enabled: true
+    material: BAMBOO
+    name: "&aBambus"
+    price: 0.4
+  cactus:
+    enabled: true
+    material: CACTUS
+    name: "&aKaktus"
+    price: 1.0
+  cocoa_beans:
+    enabled: true
+    material: COCOA_BEANS
+    name: "&6Kakaobohnen"
+    price: 0.8
+  kelp:
+    enabled: true
+    material: KELP
+    name: "&2Seetang"
+    price: 0.3
+  dried_kelp:
+    enabled: true
+    material: DRIED_KELP
+    name: "&2Getrockneter Seetang"
+    price: 0.6
+  nether_wart:
+    enabled: true
+    material: NETHER_WART
+    name: "&cNetherwarze"
+    price: 2.0
+  egg:
+    enabled: true
+    material: EGG
+    name: "&fEi"
+    price: 0.5
+
+  # Mob-Drops und Tierprodukte
+  leather:
+    enabled: true
+    material: LEATHER
+    name: "&6Leder"
+    price: 2.0
+  beef:
+    enabled: true
+    material: BEEF
+    name: "&cRohes Rindfleisch"
+    price: 1.5
+  porkchop:
+    enabled: true
+    material: PORKCHOP
+    name: "&cRohes Schweinefleisch"
+    price: 1.5
+  chicken:
+    enabled: true
+    material: CHICKEN
+    name: "&cRohes Hühnchen"
+    price: 1.0
+  mutton:
+    enabled: true
+    material: MUTTON
+    name: "&cRohes Hammelfleisch"
+    price: 1.2
+  rabbit:
+    enabled: true
+    material: RABBIT
+    name: "&cRohes Kaninchen"
+    price: 1.5
+  feather:
+    enabled: true
+    material: FEATHER
+    name: "&fFeder"
+    price: 0.5
+  string:
+    enabled: true
+    material: STRING
+    name: "&fFaden"
+    price: 1.0
+  bone:
+    enabled: true
+    material: BONE
+    name: "&fKnochen"
+    price: 1.0
+  gunpowder:
+    enabled: true
+    material: GUNPOWDER
+    name: "&8Schwarzpulver"
+    price: 2.0
+  rotten_flesh:
+    enabled: true
+    material: ROTTEN_FLESH
+    name: "&6Verrottetes Fleisch"
+    price: 0.3
+  spider_eye:
+    enabled: true
+    material: SPIDER_EYE
+    name: "&cSpinnenauge"
+    price: 1.5
+  ender_pearl:
+    enabled: true
+    material: ENDER_PEARL
+    name: "&5Enderperle"
+    price: 8.0
+  slime_ball:
+    enabled: true
+    material: SLIME_BALL
+    name: "&aSchleimball"
+    price: 4.0
+  blaze_rod:
+    enabled: true
+    material: BLAZE_ROD
+    name: "&6Lohenrute"
+    price: 6.0
+  ghast_tear:
+    enabled: true
+    material: GHAST_TEAR
+    name: "&fGhastträne"
+    price: 12.0
+  phantom_membrane:
+    enabled: true
+    material: PHANTOM_MEMBRANE
+    name: "&dPhantomhaut"
+    price: 5.0
+  rabbit_hide:
+    enabled: true
+    material: RABBIT_HIDE
+    name: "&6Kaninchenfell"
+    price: 1.5
+  ink_sac:
+    enabled: true
+    material: INK_SAC
+    name: "&8Tintenbeutel"
+    price: 1.0
+  glow_ink_sac:
+    enabled: true
+    material: GLOW_INK_SAC
+    name: "&eLeuchttintenbeutel"
+    price: 2.0
+  nautilus_shell:
+    enabled: true
+    material: NAUTILUS_SHELL
+    name: "&fNautilusschale"
+    price: 8.0
+  prismarine_shard:
+    enabled: true
+    material: PRISMARINE_SHARD
+    name: "&b Prismarinscherbe"
+    price: 2.0
+  prismarine_crystals:
+    enabled: true
+    material: PRISMARINE_CRYSTALS
+    name: "&bPrismarinkristall"
+    price: 3.0
+
+  # Erze und Rohstoffe
   coal:
     enabled: true
     material: COAL
     name: "&8Kohle"
     price: 3.0
+  charcoal:
+    enabled: true
+    material: CHARCOAL
+    name: "&8Holzkohle"
+    price: 2.5
+  raw_iron:
+    enabled: true
+    material: RAW_IRON
+    name: "&fRoheisen"
+    price: 4.5
   iron:
     enabled: true
     material: IRON_INGOT
     name: "&fEisenbarren"
     price: 6.0
+  raw_gold:
+    enabled: true
+    material: RAW_GOLD
+    name: "&6Rohgold"
+    price: 7.5
   gold:
     enabled: true
     material: GOLD_INGOT
     name: "&6Goldbarren"
     price: 10.0
+  raw_copper:
+    enabled: true
+    material: RAW_COPPER
+    name: "&6Rohkupfer"
+    price: 2.0
+  copper_ingot:
+    enabled: true
+    material: COPPER_INGOT
+    name: "&6Kupferbarren"
+    price: 3.0
   diamond:
     enabled: true
     material: DIAMOND
     name: "&bDiamant"
     price: 75.0
+  emerald:
+    enabled: true
+    material: EMERALD
+    name: "&aSmaragd"
+    price: 35.0
+  lapis_lazuli:
+    enabled: true
+    material: LAPIS_LAZULI
+    name: "&9Lapislazuli"
+    price: 2.0
   redstone:
     enabled: true
     material: REDSTONE
     name: "&cRedstone"
     price: 2.0
+  quartz:
+    enabled: true
+    material: QUARTZ
+    name: "&fNetherquarz"
+    price: 3.0
+  amethyst_shard:
+    enabled: true
+    material: AMETHYST_SHARD
+    name: "&dAmethystsplitter"
+    price: 3.0
+  ancient_debris:
+    enabled: true
+    material: ANCIENT_DEBRIS
+    name: "&8Antiker Schrott"
+    price: 100.0
+  netherite_scrap:
+    enabled: true
+    material: NETHERITE_SCRAP
+    name: "&8Netheritplatten"
+    price: 125.0
+
+  # Baumaterialien und Holz
   oak_planks:
     enabled: true
     material: OAK_PLANKS
     name: "&6Eichenholzbretter"
     price: 1.0
+  spruce_planks:
+    enabled: true
+    material: SPRUCE_PLANKS
+    name: "&6Fichtenholzbretter"
+    price: 1.0
+  birch_planks:
+    enabled: true
+    material: BIRCH_PLANKS
+    name: "&fBirkenholzbretter"
+    price: 1.0
+  jungle_planks:
+    enabled: true
+    material: JUNGLE_PLANKS
+    name: "&6 Tropenholzbretter"
+    price: 1.0
+  acacia_planks:
+    enabled: true
+    material: ACACIA_PLANKS
+    name: "&6Akazienholzbretter"
+    price: 1.0
+  dark_oak_planks:
+    enabled: true
+    material: DARK_OAK_PLANKS
+    name: "&8Schwarzeichenbretter"
+    price: 1.0
+  mangrove_planks:
+    enabled: true
+    material: MANGROVE_PLANKS
+    name: "&cMangrovenholzbretter"
+    price: 1.2
+  cherry_planks:
+    enabled: true
+    material: CHERRY_PLANKS
+    name: "&dKirschholzbretter"
+    price: 1.2
   stone:
     enabled: true
     material: STONE
     name: "&7Stein"
     price: 0.75
+  cobblestone:
+    enabled: true
+    material: COBBLESTONE
+    name: "&7Bruchstein"
+    price: 0.4
+  cobbled_deepslate:
+    enabled: true
+    material: COBBLED_DEEPSLATE
+    name: "&8Bruchtiefenschiefer"
+    price: 0.5
+  deepslate:
+    enabled: true
+    material: DEEPSLATE
+    name: "&8Tiefenschiefer"
+    price: 0.6
+  dirt:
+    enabled: true
+    material: DIRT
+    name: "&6Erde"
+    price: 0.2
+  sand:
+    enabled: true
+    material: SAND
+    name: "&eSand"
+    price: 0.4
+  red_sand:
+    enabled: true
+    material: RED_SAND
+    name: "&6Roter Sand"
+    price: 0.5
+  gravel:
+    enabled: true
+    material: GRAVEL
+    name: "&7Kies"
+    price: 0.4
   glass:
     enabled: true
     material: GLASS
@@ -58,4 +437,113 @@ items:
     enabled: true
     material: BRICKS
     name: "&eZiegelblock"
+    price: 3.0
+  clay_ball:
+    enabled: true
+    material: CLAY_BALL
+    name: "&bTonklumpen"
+    price: 0.8
+  terracotta:
+    enabled: true
+    material: TERRACOTTA
+    name: "&6Terrakotta"
+    price: 2.0
+  obsidian:
+    enabled: true
+    material: OBSIDIAN
+    name: "&5Obsidian"
+    price: 5.0
+  netherrack:
+    enabled: true
+    material: NETHERRACK
+    name: "&cNetherrack"
+    price: 0.3
+  soul_sand:
+    enabled: true
+    material: SOUL_SAND
+    name: "&8Seelensand"
+    price: 1.0
+  end_stone:
+    enabled: true
+    material: END_STONE
+    name: "&eEndstein"
+    price: 1.5
+  prismarine:
+    enabled: true
+    material: PRISMARINE
+    name: "&bPrismarin"
+    price: 3.0
+
+  # Nether und End
+  blaze_powder:
+    enabled: true
+    material: BLAZE_POWDER
+    name: "&6Lohenstaub"
+    price: 3.0
+  magma_cream:
+    enabled: true
+    material: MAGMA_CREAM
+    name: "&cMagmacreme"
+    price: 4.0
+  chorus_fruit:
+    enabled: true
+    material: CHORUS_FRUIT
+    name: "&dChorusfrucht"
+    price: 2.0
+  popped_chorus_fruit:
+    enabled: true
+    material: POPPED_CHORUS_FRUIT
+    name: "&dGeplatzte Chorusfrucht"
+    price: 2.5
+  shulker_shell:
+    enabled: true
+    material: SHULKER_SHELL
+    name: "&dShulkerschale"
+    price: 15.0
+  dragon_breath:
+    enabled: true
+    material: DRAGON_BREATH
+    name: "&5Drachenatem"
+    price: 20.0
+
+  # Sonstiges
+  paper:
+    enabled: true
+    material: PAPER
+    name: "&fPapier"
+    price: 0.5
+  book:
+    enabled: true
+    material: BOOK
+    name: "&6Buch"
+    price: 2.0
+  leather_horse_armor:
+    enabled: true
+    material: LEATHER_HORSE_ARMOR
+    name: "&6Lederner Pferdeharnisch"
+    price: 5.0
+  honeycomb:
+    enabled: true
+    material: HONEYCOMB
+    name: "&6Honigwabe"
+    price: 2.0
+  honey_bottle:
+    enabled: true
+    material: HONEY_BOTTLE
+    name: "&6Honigflasche"
+    price: 3.0
+  bone_meal:
+    enabled: true
+    material: BONE_MEAL
+    name: "&fKnochenmehl"
+    price: 0.8
+  torch:
+    enabled: true
+    material: TORCH
+    name: "&eFackel"
+    price: 0.5
+  lantern:
+    enabled: true
+    material: LANTERN
+    name: "&6Laterne"
     price: 3.0
