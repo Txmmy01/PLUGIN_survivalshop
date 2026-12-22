@@ -1,0 +1,54 @@
+name: Build ShopSell
+
+on:
+  push:
+    branches: ["main", "master", "develop"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shopsell-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Java 25 / Paper 26.4.1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Verify toolchain
+        run: |
+          java -version
+          mvn -version
+
+      - name: Build and test
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Verify plugin archive
+        run: |
+          test -s target/ShopSell-1.0.0.jar
+          jar tf target/ShopSell-1.0.0.jar | grep -q '^plugin.yml$'
+          jar tf target/ShopSell-1.0.0.jar | grep -q '^config.yml$'
+          jar tf target/ShopSell-1.0.0.jar | grep -q '^messages.yml$'
+          jar tf target/ShopSell-1.0.0.jar | grep -q '^shop-prices.yml$'
+          jar tf target/ShopSell-1.0.0.jar | grep -q '^sell-prices.yml$'
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShopSell-1.0.0-paper-26.4.1-java25
+          path: target/ShopSell-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 30
