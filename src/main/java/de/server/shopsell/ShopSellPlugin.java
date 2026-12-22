@@ -133,11 +133,16 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             throw new IllegalArgumentException("sell-prices.yml benötigt mindestens ein Item.");
         }
         int enabledSellItems = 0;
+        java.util.Set<Integer> sellSlots = new java.util.HashSet<>();
         for (String id : sellItems.getKeys(false)) {
             ConfigurationSection item = sellItems.getConfigurationSection(id);
             if (item == null || !item.getBoolean("enabled", true)) continue;
             requireMaterial(item.getString("material"), "Sell-Item " + id);
             validPrice(item.getDouble("price", -1), "Sell-Item " + id);
+            int itemSlot = item.getInt("slot", enabledSellItems);
+            if (itemSlot < 0 || itemSlot >= sellRows * 9 || !sellSlots.add(itemSlot)) {
+                throw new IllegalArgumentException("Ungültiger oder doppelter Sell-Item-Slot: " + id);
+            }
             enabledSellItems++;
         }
         if (enabledSellItems == 0 || enabledSellItems > sellRows * 9) {
@@ -300,10 +305,16 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         holder.setInventory(inventory);
         fill(inventory);
         ConfigurationSection items = sell().getConfigurationSection("items");
-        int slot = 0;
+        int nextSlot = 0;
         if (items != null) for (String id : items.getKeys(false)) {
             ConfigurationSection item = items.getConfigurationSection(id);
             if (item == null || !item.getBoolean("enabled", true)) continue;
+            while (nextSlot < inventory.getSize() && holder.getActions().containsKey(nextSlot)) nextSlot++;
+            int slot = item.contains("slot") ? item.getInt("slot") : nextSlot;
+            if (slot < 0 || slot >= inventory.getSize() || holder.getActions().containsKey(slot)) {
+                getLogger().warning("Sell-Item übersprungen wegen ungültigem Slot: " + id);
+                continue;
+            }
             Material material = Material.matchMaterial(item.getString("material", ""));
             int count = count(player, material);
             List<String> lore = new ArrayList<>(item.getStringList("lore"));
@@ -312,8 +323,6 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             lore.add("&eKlicke zum Auswählen");
             inventory.setItem(slot, makeItem(material.name(), item.getString("name", id), lore, Math.max(1, Math.min(64, count)), item.getInt("custom-model-data", 0)));
             holder.getActions().put(slot, id);
-            slot++;
-            if (slot >= inventory.getSize()) break;
         }
         player.openInventory(inventory);
     }
