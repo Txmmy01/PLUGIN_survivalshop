@@ -8,6 +8,7 @@ import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -495,8 +496,12 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         if (!cfg().getBoolean("settings.sounds.enabled", true)) return;
         String soundName = cfg().getString("settings.sounds." + key, "");
         if (soundName == null || soundName.isBlank()) return;
-        try { player.playSound(player.getLocation(), Sound.valueOf(soundName), 1f, 1f); }
-        catch (IllegalArgumentException ignored) { getLogger().warning("Unbekannter Sound: " + soundName); }
+        Sound sound = Registry.SOUND_EVENT.get(NamespacedKey.minecraft(soundName.toLowerCase(Locale.ROOT)));
+        if (sound == null) {
+            getLogger().warning("Unbekannter Sound: " + soundName);
+            return;
+        }
+        player.playSound(player.getLocation(), sound, 1f, 1f);
     }
 
     private void logTransaction(Player player, String type, String material, int amount, double price) {
