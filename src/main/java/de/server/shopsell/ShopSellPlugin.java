@@ -179,6 +179,16 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
     private YamlConfiguration sell() { return files.get("sell-prices.yml"); }
 
     private boolean setupEconomy() {
+        if (!cfg().getBoolean("settings.economy.enabled", true)) {
+            economy = null;
+            getLogger().info("Vault-Economy wurde in der Konfiguration deaktiviert.");
+            return false;
+        }
+        if (!cfg().getString("settings.economy.provider", "VAULT").equalsIgnoreCase("VAULT")) {
+            economy = null;
+            getLogger().severe("Nicht unterstützter Economy-Provider. Unterstützt wird VAULT.");
+            return false;
+        }
         if (Bukkit.getPluginManager().getPlugin("Vault") == null) {
             economy = null;
             getLogger().warning("Vault nicht gefunden. Kauf- und Verkaufstransaktionen sind deaktiviert.");
@@ -574,7 +584,8 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
     }
 
     private void logTransaction(Player player, String type, String material, int amount, double price) {
-        if (cfg().getBoolean("settings.logging.transactions", true)) {
+        if (cfg().getBoolean("settings.logging.enabled", true)
+                && cfg().getBoolean("settings.logging.transactions", true)) {
             getLogger().info(type + " uuid=" + player.getUniqueId() + " item=" + material + " amount=" + amount + " value=" + price);
         }
     }
