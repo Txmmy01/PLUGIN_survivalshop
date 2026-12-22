@@ -188,7 +188,10 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         meta.getPersistentDataContainer().set(shopTokenKey, PersistentDataType.BYTE, (byte) 1);
         token.setItemMeta(meta);
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(token);
-        leftovers.values().forEach(item -> player.getWorld().dropItemNaturally(player.getLocation(), item));
+        if (!leftovers.isEmpty()) {
+            send(player, "inventory-full");
+            return;
+        }
         send(player, "chest-given");
         return true;
     }
