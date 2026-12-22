@@ -2,6 +2,9 @@ settings:
   prefix: "&8[&6ShopSell&8] "
   currency-symbol: "$"
   language: "de"
+  economy:
+    enabled: true
+    provider: "VAULT"
   max-buy-amount: 64
   shift-buy-stack: true
   fill-empty-slots: true
@@ -13,6 +16,7 @@ settings:
     error: ENTITY_VILLAGER_NO
     sell: ENTITY_PLAYER_LEVELUP
   logging:
+    enabled: true
     transactions: true
 
 chest:
