@@ -190,7 +190,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(token);
         if (!leftovers.isEmpty()) {
             send(player, "inventory-full");
-            return;
+            return true;
         }
         send(player, "chest-given");
         return true;
