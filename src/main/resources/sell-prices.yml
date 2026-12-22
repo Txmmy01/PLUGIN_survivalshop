@@ -1,0 +1,18 @@
+items:
+  steak:
+    enabled: true
+    material: COOKED_BEEF
+    name: "&6Steak"
+    price: 5.0
+    lore:
+      - "&7Verkaufspreis: &a5$"
+  redstone:
+    enabled: true
+    material: REDSTONE
+    name: "&cRedstone"
+    price: 2.5
+  bricks:
+    enabled: true
+    material: BRICK
+    name: "&6Ziegel"
+    price: 4.0
