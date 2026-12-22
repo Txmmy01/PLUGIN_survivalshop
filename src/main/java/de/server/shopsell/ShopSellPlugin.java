@@ -111,7 +111,11 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
                 validPrice(item.getDouble("price", -1), "Shop-Item " + category + "." + id);
                 int itemSlot = item.getInt("slot", -1);
                 if (itemSlot < 0 || itemSlot >= categoryRows * 9) throw new IllegalArgumentException("Ungültiger Item-Slot: " + category + "." + id);
-                if (item.getInt("amount", 1) < 1) throw new IllegalArgumentException("Item-Menge muss positiv sein: " + id);
+                int configuredAmount = item.getInt("amount", 1);
+                Material configuredMaterial = Material.matchMaterial(item.getString("material", ""));
+                if (configuredAmount < 1 || configuredAmount > configuredMaterial.getMaxStackSize()) {
+                    throw new IllegalArgumentException("Item-Menge muss zwischen 1 und " + configuredMaterial.getMaxStackSize() + " liegen: " + id);
+                }
             }
         }
         ConfigurationSection sellItems = sell.getConfigurationSection("items");
@@ -353,7 +357,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         amount = Math.max(1, amount);
         double price = item.getDouble("price") * ((double) amount / baseAmount);
         ItemStack purchased = makeItem(material.name(), item.getString("name", itemId), item.getStringList("lore"), amount);
-        Inventory simulation = Bukkit.createInventory(null, 54);
+        Inventory simulation = Bukkit.createInventory(null, 36);
         ItemStack[] contents = player.getInventory().getStorageContents();
         for (int i = 0; i < contents.length; i++) simulation.setItem(i, contents[i] == null ? null : contents[i].clone());
         if (!simulation.addItem(purchased.clone()).isEmpty()) { send(player, "inventory-full"); return; }
@@ -378,6 +382,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         int amount = Math.min(requestedAmount, count(player, material));
         if (amount <= 0) { send(player, "invalid-item"); openSell(player); return; }
         double total = item.getDouble("price") * amount;
+        if (!Double.isFinite(total)) { send(player, "transaction-failed"); return; }
         int remaining = amount;
         ItemStack[] before = player.getInventory().getStorageContents();
         ItemStack[] snapshot = new ItemStack[before.length];
