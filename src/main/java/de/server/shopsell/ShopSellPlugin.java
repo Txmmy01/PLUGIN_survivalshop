@@ -106,6 +106,9 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
             if (slot < 0 || slot >= mainRows * 9 || !categorySlots.add(slot)) {
                 throw new IllegalArgumentException("Ungültiger oder doppelter Kategorie-Slot: " + category);
             }
+            ConfigurationSection categoryGui = section.getConfigurationSection("gui");
+            int rows = categoryGui == null ? categoryRows : categoryGui.getInt("rows", categoryRows);
+            if (!validRows(rows)) throw new IllegalArgumentException("Ungültige GUI-Reihen für Kategorie: " + category);
             ConfigurationSection items = section.getConfigurationSection("items");
             if (items == null) continue;
             java.util.Set<Integer> itemSlots = new java.util.HashSet<>();
@@ -115,7 +118,7 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
                 requireMaterial(item.getString("material"), "Shop-Item " + category + "." + id);
                 validPrice(item.getDouble("price", -1), "Shop-Item " + category + "." + id);
                 int itemSlot = item.getInt("slot", -1);
-                if (itemSlot < 0 || itemSlot >= categoryRows * 9 || !itemSlots.add(itemSlot)) {
+                if (itemSlot < 0 || itemSlot >= rows * 9 || !itemSlots.add(itemSlot)) {
                     throw new IllegalArgumentException("Ungültiger oder doppelter Item-Slot: " + category + "." + id);
                 }
                 int configuredAmount = item.getInt("amount", 1);
@@ -256,9 +259,13 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
     private void openCategory(Player player, String id) {
         ConfigurationSection category = shop().getConfigurationSection("categories." + id);
         if (category == null || !category.getBoolean("enabled", true)) return;
-        int rows = cfg().getInt("gui.category.rows", 6);
+        ConfigurationSection categoryGui = category.getConfigurationSection("gui");
+        int rows = categoryGui == null ? cfg().getInt("gui.category.rows", 6)
+                : categoryGui.getInt("rows", cfg().getInt("gui.category.rows", 6));
         MenuHolder holder = new MenuHolder(MenuType.CATEGORY, id);
-        String title = cfg().getString("gui.category.title", "&8%category%").replace("%category%", strip(category.getString("name", id)));
+        String titleTemplate = categoryGui == null ? cfg().getString("gui.category.title", "&8%category%")
+                : categoryGui.getString("title", cfg().getString("gui.category.title", "&8%category%"));
+        String title = titleTemplate.replace("%category%", strip(category.getString("name", id)));
         Inventory inventory = Bukkit.createInventory(holder, rows * 9, color(title));
         holder.setInventory(inventory);
         fill(inventory);
