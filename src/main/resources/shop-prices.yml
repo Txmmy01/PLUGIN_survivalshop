@@ -1,0 +1,55 @@
+categories:
+  essen:
+    enabled: true
+    name: "&6Essen"
+    material: COOKED_BEEF
+    slot: 12
+    lore:
+      - "&7Alle Lebensmittel"
+      - "&eKlicke zum Öffnen"
+    items:
+      steak:
+        enabled: true
+        material: COOKED_BEEF
+        name: "&6Steak"
+        slot: 11
+        price: 10.0
+        amount: 1
+        lore:
+          - "&7Frisches Steak"
+          - "&7Preis: &a10$"
+      golden_carrot:
+        enabled: true
+        material: GOLDEN_CARROT
+        name: "&6Goldene Karotte"
+        slot: 12
+        price: 25.0
+        amount: 1
+        lore:
+          - "&7Preis: &a25$"
+  redstone:
+    enabled: true
+    name: "&cRedstone"
+    material: REDSTONE
+    slot: 14
+    items:
+      redstone:
+        enabled: true
+        material: REDSTONE
+        name: "&cRedstone"
+        slot: 11
+        price: 5.0
+        amount: 1
+  rohstoffe:
+    enabled: true
+    name: "&6Rohstoffe"
+    material: BRICK
+    slot: 16
+    items:
+      bricks:
+        enabled: true
+        material: BRICK
+        name: "&6Ziegel"
+        slot: 11
+        price: 8.0
+        amount: 1
