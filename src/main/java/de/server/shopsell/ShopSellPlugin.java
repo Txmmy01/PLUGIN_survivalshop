@@ -129,7 +129,6 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         if (sellItems == null || sellItems.getKeys(false).isEmpty()) {
             throw new IllegalArgumentException("sell-prices.yml benötigt mindestens ein Item.");
         }
-        int sellRows = config.getInt("gui.sell.rows", 6);
         int enabledSellItems = 0;
         for (String id : sellItems.getKeys(false)) {
             ConfigurationSection item = sellItems.getConfigurationSection(id);
@@ -353,10 +352,12 @@ public final class ShopSellPlugin extends JavaPlugin implements Listener {
         if (!(event.getWhoClicked() instanceof Player player)) return;
         boolean tokenInHotbar = event.getHotbarButton() >= 0
                 && isShopToken(player.getInventory().getItem(event.getHotbarButton()));
+        boolean tokenInOffhandSwap = event.getClick() == org.bukkit.event.inventory.ClickType.SWAP_OFFHAND
+                && isShopToken(player.getInventory().getItemInOffHand());
         boolean tokenInView = event.getAction() == org.bukkit.event.inventory.InventoryAction.COLLECT_TO_CURSOR
                 && (java.util.Arrays.stream(event.getView().getTopInventory().getContents()).anyMatch(this::isShopToken)
                 || java.util.Arrays.stream(player.getInventory().getStorageContents()).anyMatch(this::isShopToken));
-        if (isShopToken(event.getCurrentItem()) || isShopToken(event.getCursor()) || tokenInHotbar || tokenInView) {
+        if (isShopToken(event.getCurrentItem()) || isShopToken(event.getCursor()) || tokenInHotbar || tokenInOffhandSwap || tokenInView) {
             event.setCancelled(true);
             return;
         }
